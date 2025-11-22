@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nested Tags Tree - Frontend
+
+A Next.js frontend application for managing nested tag hierarchies, built with shadcn/ui components.
+
+## Features
+
+- ✅ View all trees from the backend
+- ✅ Create new trees with root nodes
+- ✅ Recursive tree structure rendering
+- ✅ Collapsible/expandable nodes
+- ✅ Inline editing of tag names and data
+- ✅ Add child nodes dynamically
+- ✅ Export trees as JSON
+- ✅ Real-time updates to backend
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- shadcn/ui components
+- Lucide icons
 
 ## Getting Started
 
-First, run the development server:
-
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Make sure the backend is running at `http://localhost:8000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000)
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+frontend/
+├── app/
+│   ├── page.tsx              # Main page component
+│   ├── layout.tsx            # Root layout
+│   └── globals.css           # Global styles
+├── components/
+│   ├── tree-node.tsx         # Recursive tree node component
+│   ├── create-tree-dialog.tsx # Dialog for creating new trees
+│   └── ui/                   # shadcn/ui components
+│       ├── button.tsx
+│       ├── dialog.tsx
+│       └── input.tsx
+├── lib/
+│   ├── api.ts                # API client functions
+│   └── utils.ts              # Utility functions
+└── types/
+    └── tree.ts               # TypeScript type definitions
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Usage
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Creating a Tree
+1. Click "New Tree" button
+2. Enter tree name and root tag details
+3. Click "Create"
 
-## Deploy on Vercel
+### Editing Tags
+- Click on tag name to edit it
+- Click on data value to edit it
+- Press Enter to save, Escape to cancel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Adding Children
+- Click "Add Child" button on any node
+- This converts a leaf node (with data) to a parent node (with children)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Expanding/Collapsing
+- Click the chevron icon to toggle node visibility
+
+### Exporting
+- Click "Export JSON" to download the tree structure
+
+## API Integration
+
+The frontend connects to the FastAPI backend at `http://localhost:8000`:
+
+- `GET /trees` - Fetch all trees
+- `POST /trees` - Create a new tree
+- `PUT /trees/{id}` - Update an existing tree
+
+## Components
+
+### TreeNode
+Recursive component that renders each node with:
+- Expand/collapse toggle
+- Editable name and data fields
+- Add child button
+- Nested children rendering
+
+### CreateTreeDialog
+Modal dialog for creating new trees with form validation.
+
+## Styling
+
+Uses Tailwind CSS with shadcn/ui's neutral color scheme for a clean, modern interface.
