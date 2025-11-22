@@ -62,7 +62,7 @@ export function ExportDialog({ tree, onSave }: ExportDialogProps) {
   return (
     <Dialog open={open} onOpenChange={handleOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" disabled={saving}>
+        <Button variant="outline" size="sm" disabled={saving} className="cursor-pointer">
           <Download className="h-4 w-4 mr-2" />
           Export
         </Button>

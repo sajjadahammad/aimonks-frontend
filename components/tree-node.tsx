@@ -108,7 +108,7 @@ export function TreeNode({
           <Button
             variant="ghost"
             size="sm"
-            className="h-6 w-6 p-0 transition-transform duration-200"
+            className="h-6 w-6 p-0 transition-transform duration-200 cursor-pointer"
             onClick={() => setIsExpanded(!isExpanded)}
           >
             {isExpanded ? (
@@ -178,20 +178,15 @@ export function TreeNode({
           <Button
             variant="outline"
             size="sm"
-            className="h-7 font-sans transition-all hover:scale-105"
+            className="h-7 w-7 p-0 font-sans transition-all hover:scale-105 cursor-pointer"
             onClick={handleAddChild}
             disabled={isAddingChild}
+            title="Add Child"
           >
             {isAddingChild ? (
-              <>
-                <Loader2 className="h-3 w-3 mr-1 animate-spin" />
-                Adding...
-              </>
+              <Loader2 className="h-3 w-3 animate-spin" />
             ) : (
-              <>
-                <Plus className="h-3 w-3 mr-1" />
-                Add Child
-              </>
+              <Plus className="h-3 w-3" />
             )}
           </Button>
           {onDelete && (
@@ -201,7 +196,8 @@ export function TreeNode({
               onConfirm={onDelete}
               triggerVariant="ghost"
               triggerSize="sm"
-              triggerClassName="h-7 font-sans text-red-600 hover:text-red-700 hover:bg-red-50"
+              triggerClassName="h-7 w-7 p-0 font-sans text-red-600 hover:text-red-700 hover:bg-red-50 cursor-pointer"
+              showIcon={false}
             />
           )}
         </div>

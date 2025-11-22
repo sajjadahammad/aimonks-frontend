@@ -29,7 +29,7 @@ export function DeleteDialog({
   onConfirm,
   triggerVariant = "outline",
   triggerSize = "sm",
-  triggerClassName = "",
+  triggerClassName = "cursor-pointer",
   showIcon = true,
 }: DeleteDialogProps) {
   const [open, setOpen] = useState(false);
@@ -46,9 +46,18 @@ export function DeleteDialog({
           variant={triggerVariant}
           size={triggerSize}
           className={triggerClassName}
+          title="Delete"
         >
-          <Trash2 className="h-4 w-4 mr-2" />
-          Delete
+          {showIcon ? (
+            <>
+              <Trash2 className="h-3 w-3" />
+            </>
+          ) : (
+            <>
+              <Trash2 className="h-4 w-4 mr-2 " />
+              
+            </>
+          )}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
