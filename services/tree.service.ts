@@ -1,6 +1,9 @@
 import { Tree, TreeCreate } from "@/types/tree";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+// Remove trailing slash from API URL to prevent double slashes
+const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+).replace(/\/$/, "");
 
 export class TreeService {
   static async getTrees(): Promise<Tree[]> {
