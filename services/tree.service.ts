@@ -1,18 +1,11 @@
+import { apiClient } from "@/lib/api";
 import { Tree, TreeCreate } from "@/types/tree";
-
-// Remove trailing slash from API URL to prevent double slashes
-const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
-).replace(/\/$/, "");
 
 export class TreeService {
   static async getTrees(): Promise<Tree[]> {
     try {
-      const response = await fetch(`${API_BASE_URL}/trees`, {
-        cache: "no-store",
-      });
-      if (!response.ok) throw new Error("Failed to fetch trees");
-      return response.json();
+      const response = await apiClient.get<Tree[]>("/trees");
+      return response.data;
     } catch (error) {
       console.error("Error fetching trees:", error);
       throw error;
@@ -21,13 +14,8 @@ export class TreeService {
 
   static async createTree(tree: TreeCreate): Promise<Tree> {
     try {
-      const response = await fetch(`${API_BASE_URL}/trees`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(tree),
-      });
-      if (!response.ok) throw new Error("Failed to create tree");
-      return response.json();
+      const response = await apiClient.post<Tree>("/trees", tree);
+      return response.data;
     } catch (error) {
       console.error("Error creating tree:", error);
       throw error;
@@ -39,13 +27,8 @@ export class TreeService {
     tree: Partial<TreeCreate>,
   ): Promise<Tree> {
     try {
-      const response = await fetch(`${API_BASE_URL}/trees/${id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(tree),
-      });
-      if (!response.ok) throw new Error("Failed to update tree");
-      return response.json();
+      const response = await apiClient.put<Tree>(`/trees/${id}`, tree);
+      return response.data;
     } catch (error) {
       console.error("Error updating tree:", error);
       throw error;
@@ -54,10 +37,7 @@ export class TreeService {
 
   static async deleteTree(id: number): Promise<void> {
     try {
-      const response = await fetch(`${API_BASE_URL}/trees/${id}`, {
-        method: "DELETE",
-      });
-      if (!response.ok) throw new Error("Failed to delete tree");
+      await apiClient.delete(`/trees/${id}`);
     } catch (error) {
       console.error("Error deleting tree:", error);
       throw error;

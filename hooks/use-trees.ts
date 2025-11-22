@@ -22,11 +22,10 @@ export function useTrees() {
   }, []);
 
   const createTree = useCallback(
-    async (name: string, structure: TreeNode) => {
+    async (name: string, structure: TreeNode): Promise<void> => {
       try {
         const newTree = await TreeService.createTree({ name, structure });
         setTrees((prev) => [...prev, newTree]);
-        return newTree;
       } catch (err) {
         console.error("Failed to create tree:", err);
         throw err;

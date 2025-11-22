@@ -12,11 +12,11 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus } from "lucide-react";
+import { Plus, Loader2 } from "lucide-react";
 import { TreeNode } from "@/types/tree";
 
 interface CreateTreeDialogProps {
-  onCreateTree: (name: string, structure: TreeNode) => void;
+  onCreateTree: (name: string, structure: TreeNode) => Promise<void>;
 }
 
 export function CreateTreeDialog({ onCreateTree }: CreateTreeDialogProps) {
@@ -24,8 +24,9 @@ export function CreateTreeDialog({ onCreateTree }: CreateTreeDialogProps) {
   const [treeName, setTreeName] = useState("");
   const [rootName, setRootName] = useState("");
   const [rootData, setRootData] = useState("");
+  const [isCreating, setIsCreating] = useState(false);
 
-  const handleCreate = () => {
+  const handleCreate = async () => {
     if (!treeName.trim() || !rootName.trim()) return;
 
     const structure: TreeNode = {
@@ -33,13 +34,20 @@ export function CreateTreeDialog({ onCreateTree }: CreateTreeDialogProps) {
       data: rootData.trim() || "Root data",
     };
 
-    onCreateTree(treeName.trim(), structure);
-    
-    // Reset form
-    setTreeName("");
-    setRootName("");
-    setRootData("");
-    setOpen(false);
+    setIsCreating(true);
+    try {
+      await onCreateTree(treeName.trim(), structure);
+      
+      // Reset form
+      setTreeName("");
+      setRootName("");
+      setRootData("");
+      setOpen(false);
+    } catch (error) {
+      console.error("Failed to create tree:", error);
+    } finally {
+      setIsCreating(false);
+    }
   };
 
   return (
@@ -93,11 +101,28 @@ export function CreateTreeDialog({ onCreateTree }: CreateTreeDialogProps) {
           </div>
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)}>
+          <Button
+            variant="outline"
+            onClick={() => setOpen(false)}
+            disabled={isCreating}
+          >
             Cancel
           </Button>
-          <Button onClick={handleCreate} disabled={!treeName.trim() || !rootName.trim()}>
-            Create
+          <Button
+            onClick={handleCreate}
+            disabled={!treeName.trim() || !rootName.trim() || isCreating}
+          >
+            {isCreating ? (
+              <>
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                Creating...
+              </>
+            ) : (
+              <>
+                <Plus className="h-4 w-4 mr-2" />
+                Create
+              </>
+            )}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { TreeNode as TreeNodeType } from "@/types/tree";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ChevronRight, ChevronDown, Plus } from "lucide-react";
+import { ChevronRight, ChevronDown, Plus, Loader2 } from "lucide-react";
 import { DeleteDialog } from "@/components/delete-dialog";
 
 interface TreeNodeProps {
@@ -25,6 +25,7 @@ export function TreeNode({
   const [isEditingData, setIsEditingData] = useState(false);
   const [editedName, setEditedName] = useState(node.name);
   const [editedData, setEditedData] = useState(node.data || "");
+  const [isAddingChild, setIsAddingChild] = useState(false);
 
   const hasChildren = node.children && node.children.length > 0;
 
@@ -40,19 +41,27 @@ export function TreeNode({
     setIsEditingData(false);
   };
 
-  const handleAddChild = () => {
-    const newChild: TreeNodeType = {
-      name: "New Child",
-      data: "Data",
-    };
-    
-    const updatedNode = {
-      ...node,
-      children: [...(node.children || []), newChild],
-      data: undefined,
-    };
-    
-    onUpdate(updatedNode);
+  const handleAddChild = async () => {
+    setIsAddingChild(true);
+    try {
+      const newChild: TreeNodeType = {
+        name: "New Child",
+        data: "Data",
+      };
+
+      const updatedNode = {
+        ...node,
+        children: [...(node.children || []), newChild],
+        data: undefined,
+      };
+
+      onUpdate(updatedNode);
+      
+      // Small delay to show loading state
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    } finally {
+      setIsAddingChild(false);
+    }
   };
 
   const handleChildUpdate = (index: number, updatedChild: TreeNodeType) => {
@@ -171,9 +180,19 @@ export function TreeNode({
             size="sm"
             className="h-7 font-sans transition-all hover:scale-105"
             onClick={handleAddChild}
+            disabled={isAddingChild}
           >
-            <Plus className="h-3 w-3 mr-1" />
-            Add Child
+            {isAddingChild ? (
+              <>
+                <Loader2 className="h-3 w-3 mr-1 animate-spin" />
+                Adding...
+              </>
+            ) : (
+              <>
+                <Plus className="h-3 w-3 mr-1" />
+                Add Child
+              </>
+            )}
           </Button>
           {onDelete && (
             <DeleteDialog
